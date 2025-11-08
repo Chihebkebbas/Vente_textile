@@ -4,59 +4,63 @@ left to right direction
 actor Client
 actor Employé
 actor Technicien
-actor "Système de Paiement" as SystèmePaiement
+actor "Système de Paiement" as SystemePaiement
 
-rectangle "Système de Vente en Ligne" {
-  usecase "S'inscrire" as UC1
-  usecase "Se connecter" as UC2
-  usecase "Consulter le catalogue" as UC3
-  usecase "Rechercher des produits" as UC4
-  usecase "Gérer le panier" as UC5
-  usecase "Passer commande" as UC6
-  usecase "Payer en ligne" as UC7
-  usecase "Utiliser un code promo" as UC8
-  usecase "Bénéficier de réduction anniversaire" as UC9
-  usecase "Choisir le mode de livraison" as UC10
-  usecase "Retirer commande en borne" as UC11
-  usecase "Suivre l'état de commande" as UC12
+rectangle "Système de Vente de textile" {
+  usecase "S'identifier" as UC1
+  usecase "Créer un compte" as UC2
+  usecase "Gérer le panier" as UC3
+  usecase "Passer une commande" as UC4
+  usecase "Choisir le mode de livraison" as UC5
+  usecase "Demander une réduction" as UC6
+  usecase "Payer" as UC7
+  usecase "Recevoir des notifications" as UC8
+  usecase "Voir l'histoique de commandes" as UC9
+  usecase "Retirer une commande" as UC10
+  usecase "Identifier une commande" as UC11
+  usecase "Suivre une commande" as UC12
   usecase "Signaler une erreur" as UC13
+  usecase "Consulter le catalogue" as UC18
 
   usecase "Préparer une commande" as UC14
-  usecase "Scanner badge" as UC15
-  usecase "Intervenir sur erreur" as UC16
+  usecase "Intervenir sur erreur" as UC15
+
 
   usecase "Redémarrer la borne" as UC17
 
-  usecase "Traiter paiement" as UC18
 }
 
-Client --> UC1
-Client --> UC2
+
 Client --> UC3
 Client --> UC4
-Client --> UC5
-Client --> UC6
 Client --> UC7
 Client --> UC8
 Client --> UC9
 Client --> UC10
-Client --> UC11
 Client --> UC12
-Client --> UC13
+Client --> UC18
 
 Employé --> UC14
 Employé --> UC15
-Employé --> UC16
 
 Technicien --> UC17
 
-SystèmePaiement --> UC18
+SystemePaiement --> UC7
 
-UC6 ..> UC10 : include
-UC6 ..> UC8 : extend
-UC6 ..> UC9 : extend
-UC7 ..> UC18 : include
-UC11 ..> UC7 : extend
-UC11 ..> UC13 : include
+
+UC1 ..> UC2 : extend
+UC3 ..> UC1 : include
+UC4 ..> UC3 : include
+UC4 ..> UC5 : include
+UC6 ..> UC4 : extend
+UC7 ..> UC4 : extend
+UC9 ..> UC1 : include
+UC10 ..> UC1 : include
+UC10 ..> UC11 : include
+UC7 ..> UC10 : extend
+UC13 ..> UC10 : extend
+UC12 ..> UC11 : include
+UC15 ..> UC13 : extend
+UC18 ..> UC1 : include
 
 @enduml
